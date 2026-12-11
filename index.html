@@ -94,7 +94,7 @@ svg.i{width:22px;height:22px;flex:none;fill:none;stroke:currentColor;stroke-widt
 </style>
 <section class="band hero" id="top"><div class="in">
   <div>
-    <h1>Tout votre club de foot, <span>dans la poche du coach</span></h1>
+    <h1>La totalité de votre club, <span>dans la poche du coach</span></h1>
     <p class="lead">Effectif, présences, convocations, plateaux, tableau tactique, cotisations : ManageMyTeam réunit tout ce qui fait vivre une équipe amateur, sur téléphone comme sur ordinateur.</p>
     <div class="cta"><a class="btn go app-link" href="#">Commencer gratuitement</a><a class="btn" href="#saison">Voir les fonctions</a></div>
     <ul class="ticks">
@@ -261,7 +261,7 @@ svg.i{width:22px;height:22px;flex:none;fill:none;stroke:currentColor;stroke-widt
 <section class="band"><div class="in">
   <h2>Et tous les petits plus</h2>
   <div class="more">
-    <div class="card"><svg class="i"><use href="#i-star"/></svg><b>Cartes de joueurs</b><p>Une carte façon jeu vidéo pour chaque joueur, avec ses notes.</p></div>
+    <div class="card"><svg class="i"><use href="#i-star"/></svg><b>Carte joueur</b><p>Une carte pour chaque joueur, avec sa photo, son poste et ses notes.</p></div>
     <div class="card"><svg class="i"><use href="#i-doc"/></svg><b>Export PDF</b><p>Une page propre à imprimer ou à envoyer au bureau du club.</p></div>
     <div class="card"><svg class="i"><use href="#i-save"/></svg><b>Sauvegarde .json</b><p>Exportez toutes vos données et restaurez-les sur un autre appareil.</p></div>
     <div class="card"><svg class="i"><use href="#i-msg"/></svg><b>Résumé de match</b><p>Score, buteurs et homme du match, à partager en un geste.</p></div>
@@ -356,8 +356,8 @@ footer .brand{font-size:16px;margin:0}footer .brand svg{width:28px;height:28px}
   track.addEventListener('keydown', e => { if (e.key === 'ArrowRight') { e.preventDefault(); step(1); } if (e.key === 'ArrowLeft') { e.preventDefault(); step(-1); } });
 
   const PLANS = [
-    {n:'Gratuit', f:'Pour un coach qui démarre', p:'0 €', s:'pour toujours', ok:['1 équipe, 25 joueurs','Calendrier, résultats et classement','Présences, blessures, convocation WhatsApp','Rapport de match et statistiques','Tableau tactique avec 10 ateliers','1 évaluation par joueur','Sauvegarde et export .json'], no:['Cartes, export PDF, import MyFFF','Finances, dossiers, logistique, parents'], b:'Commencer'},
-    {n:'Pro Coach', f:'Pour l\'entraîneur qui veut tous les outils', p:'Bientôt', s:'', ok:['Tout ce que contient le gratuit','Joueurs illimités','Les 51 ateliers du tableau tactique','Évaluations illimitées et comparaison de l\'équipe','Cartes de joueurs','Export PDF','Import MyFFF, texte ou photo'], no:['Finances, dossiers, logistique, parents','Plusieurs équipes'], b:'Essayer'},
+    {n:'Gratuit', f:'Pour un coach qui démarre', p:'0 €', s:'pour toujours', ok:['1 équipe, 25 joueurs','Calendrier, résultats et classement','Présences, blessures, convocation WhatsApp','Rapport de match et statistiques','Tableau tactique avec 10 ateliers','1 évaluation par joueur','Sauvegarde et export .json'], no:['Cartes joueur, export PDF, import MyFFF','Finances, dossiers, logistique, parents'], b:'Commencer'},
+    {n:'Pro Coach', f:'Pour l\'entraîneur qui veut tous les outils', p:'Bientôt', s:'', ok:['Tout ce que contient le gratuit','Joueurs illimités','Les 51 ateliers du tableau tactique','Évaluations illimitées et comparaison de l\'équipe','Cartes joueur','Export PDF','Import MyFFF, texte ou photo'], no:['Finances, dossiers, logistique, parents','Plusieurs équipes'], b:'Essayer'},
     {n:'Pro Club', f:'Pour un club avec plusieurs équipes', p:'Bientôt', s:'', hl:1, ok:['Tout ce que contient Pro Coach','Équipes, catégories et plateaux illimités','Finances, budgets et cotisations','Dossiers administratifs des joueurs','Matériel, terrains et sponsors','Projets, voyages et collectes','Partage en ligne avec les parents'], no:[], b:'Essayer'}
   ];
   const li = (t, y) => `<li class="${y ? '' : 'no'}"><svg class="i"><use href="#i-${y ? 'check' : 'x'}"/></svg>${t}</li>`;
