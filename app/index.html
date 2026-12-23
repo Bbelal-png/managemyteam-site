@@ -5475,7 +5475,7 @@ function wizPickSport(x){if(wizData.sport!==x){wizData.sport=x;wizData.cats=[];i
 let _wizImportOK=false;
 function wizImportHTML(){if(!_wizImportOK)return '';return '<div class="wiz-imp"><div class="wiz-imp-t"><span>📲</span><span><b>'+trText('Vous changez de téléphone ?')+'</b><small>'+trText('Importez la sauvegarde exportée depuis votre ancien appareil : vous retrouvez tout, sans refaire ces 7 étapes.')+'</small></span></div><button class="btn btn-sm" onclick="importJSON()">📦 '+trText('Importer une sauvegarde')+'</button></div>';}
 function showWizard(){wizStep=1;if(!wizData.season)wizData.season=currentSeasonLabel();
-  try{_wizImportOK=wizIsFirstLaunch()&&!localStorage.getItem(TEAM_PREFILL_KEY);}catch(e){_wizImportOK=false;}
+  try{const pf0=JSON.parse(localStorage.getItem(TEAM_PREFILL_KEY)||'null');_wizImportOK=wizIsFirstLaunch()&&!(pf0&&pf0.clubName);}catch(e){_wizImportOK=false;} // « Effacer tout » garde seulement la formule : l'import reste proposé ; pas pour une nouvelle équipe du même club
   try{const pf=JSON.parse(localStorage.getItem(TEAM_PREFILL_KEY)||'null');if(pf){wizData.clubName=pf.clubName||'';wizData.city=pf.city||'';wizData.logoUrl=pf.logoUrl||null;if(pf.plan in PLAN_RANK)currentPlan=pf.plan;if(pf.trial)TRIAL=Object.assign({start:null,endNotified:false},pf.trial);}}catch(e){}gi('wizard-overlay').classList.add('show');wizRender();}
 
 function wizRender(){
