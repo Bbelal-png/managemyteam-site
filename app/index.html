@@ -2487,7 +2487,7 @@ function importJSON(){
         const before=localStorage.getItem(STORAGE_KEY);
         if(before)localStorage.setItem(STORAGE_KEY+'_avant_import',before); // filet de sécurité
         localStorage.setItem(STORAGE_KEY,JSON.stringify(d));
-        try{localStorage.setItem(WIZARD_KEY,'1');localStorage.setItem('mmt_imported','1');}catch(e2){}
+        try{localStorage.setItem(WIZARD_KEY,'1');localStorage.setItem('mmt_imported','1');localStorage.removeItem(TEAM_PREFILL_KEY);}catch(e2){} // sinon l'assistant se relance (cas « Effacer tout » puis import)
       }catch(err){_noSave=false;toast('⚠️ Import impossible : espace de stockage plein ?');return;}
       toast('✅ Importé : '+resume+' — rechargement…');
       setTimeout(()=>location.reload(),800);
