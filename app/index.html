@@ -933,7 +933,7 @@ body:not(.sp-football) .fb-only{display:none!important}
 /* ── Écran de consentement (premier lancement) ── */
 #consent{position:fixed;inset:0;z-index:100010;background:var(--black);display:none;overflow-y:auto;-webkit-overflow-scrolling:touch}
 #consent.show{display:block}
-body.consent-open #modal-overlay{z-index:100020}
+body.consent-open #modal-overlay{z-index:100020}#modal-overlay.legal-top{z-index:100020}
 .cs-wrap{max-width:520px;margin:0 auto;padding:calc(1.4rem + env(safe-area-inset-top)) 1.2rem calc(1.4rem + env(safe-area-inset-bottom))}
 .cs-logo{width:64px;height:64px;border-radius:20px;background:var(--hero-1,var(--green));display:flex;align-items:center;justify-content:center;font-size:1.9rem;margin-bottom:1rem;overflow:hidden}
 .cs-logo img{width:100%;height:100%;object-fit:cover}
@@ -2274,7 +2274,7 @@ function openLegal(kind){
   gi('modal-title').textContent='⚖️ '+LEGAL_TITLES[kind].toUpperCase();
   gi('modal-body').innerHTML='<div class="legal" data-noi18n>'+legalDoc(kind,LANG)+'</div>';
   gi('modal-footer').innerHTML=Object.keys(LEGAL_TITLES).filter(k=>k!==kind).map(k=>'<button class="btn btn-sm" onclick="openLegal(\''+k+'\')">'+LEGAL_TITLES[k]+'</button>').join('')+'<button class="btn btn-ghost" onclick="closeModal()">Fermer</button>';
-  gi('modal-overlay').classList.add('open');currentModal='legal';
+  gi('modal-overlay').classList.add('open','legal-top');currentModal='legal';
   const mb=gi('modal-body');if(mb)mb.scrollTop=0;
 }
 function legalLinksHTML(sep){
@@ -4204,7 +4204,7 @@ function openModal(type,id,extra){
   }
 }
 
-function closeModal(){gi('modal-overlay').classList.remove('open');currentModal=null;_editId=null;_pendingPhoto=null;_photoConsentNow=false;}
+function closeModal(){gi('modal-overlay').classList.remove('open','legal-top');currentModal=null;_editId=null;_pendingPhoto=null;_photoConsentNow=false;}
 function onOverlayClick(e){if(e.target===gi('modal-overlay'))closeModal();}
 
 function submitModal(){
