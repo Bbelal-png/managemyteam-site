@@ -6766,7 +6766,7 @@ function showLoginError(msg){
 
 function forgotToggle(){const b=gi('l-forgot-box');if(!b)return;b.style.display=b.style.display==='none'?'':'none';const m=gi('l-forgot-msg');if(m)m.textContent='';}
 async function sendResetEmail(email){
-  const res=await fetch('https://identitytoolkit.googleapis.com/v1/accounts:sendOobCode?key='+encodeURIComponent(FIREBASE_CONFIG.apiKey),{method:'POST',headers:{'Content-Type':'application/json','X-Firebase-Locale':(typeof LANG==='string'?LANG:'fr')},body:JSON.stringify({requestType:'PASSWORD_RESET',email})});
+  const res=await fetch('https://identitytoolkit.googleapis.com/v1/accounts:sendOobCode?key='+encodeURIComponent(FIREBASE_CONFIG.apiKey),{method:'POST',headers:{'Content-Type':'application/json','X-Firebase-Locale':(typeof LANG==='string'?LANG:'fr')},body:JSON.stringify(Object.assign({requestType:'PASSWORD_RESET',email},mailPage('mdp')))});
   const j=await res.json().catch(()=>({}));
   if(!res.ok){const m=(j&&j.error&&j.error.message)||'';if(/EMAIL_NOT_FOUND/.test(m))return 'none';throw cloudError(res.status,j);}
   return 'ok';
@@ -6958,6 +6958,9 @@ function renderParentStats(){
 // Ces deux valeurs sont publiques par conception : la sécurité vient des règles Firestore, pas d'elles.
 const FIREBASE_CONFIG = { projectId: 'manage-my-team-ead08', apiKey: 'AIzaSyBHFOQ28D0ZP63DzXfXE6ZFnrLWnZsElaI' };
 
+// Emails du compte : une fois l'action faite sur la page de Firebase, le bouton « Continuer » ramène vers notre page.
+// Le domaine doit rester dans les « domaines autorisés » de Firebase, sinon l'envoi est refusé.
+const mailPage = fait => ({ continueUrl: 'https://www.managemyteam.fr/compte/?fait=' + fait + '&lang=' + (typeof LANG === 'string' ? LANG : 'fr') });
 const CLOUD_OK = () => !!(FIREBASE_CONFIG.projectId && FIREBASE_CONFIG.apiKey);
 const CLOUD_LS = 'mmt_cloud';        // appareil du coach : jeton de connexion (jamais le mot de passe)
 const PARENT_LS = 'mmt_parent_code'; // appareil du parent : code mémorisé
@@ -7027,7 +7030,7 @@ async function sendVerifyEmail() {
   const t = await coachToken(); if (!t) throw new Error('no token');
   const res = await fetch('https://identitytoolkit.googleapis.com/v1/accounts:sendOobCode?key=' + encodeURIComponent(FIREBASE_CONFIG.apiKey), {
     method: 'POST', headers: { 'Content-Type': 'application/json', 'X-Firebase-Locale': (typeof LANG === 'string' ? LANG : 'fr') },
-    body: JSON.stringify({ requestType: 'VERIFY_EMAIL', idToken: t }),
+    body: JSON.stringify(Object.assign({ requestType: 'VERIFY_EMAIL', idToken: t }, mailPage('email'))),
   });
   const j = await res.json().catch(() => ({}));
   if (!res.ok) throw cloudError(res.status, j);
@@ -7382,7 +7385,7 @@ async function shareResetPass() {
     say(trText('Envoi de l\'email…'));
     const res = await fetch('https://identitytoolkit.googleapis.com/v1/accounts:sendOobCode?key=' + encodeURIComponent(FIREBASE_CONFIG.apiKey), {
       method: 'POST', headers: { 'Content-Type': 'application/json', 'X-Firebase-Locale': (typeof LANG === 'string' ? LANG : 'fr') },
-      body: JSON.stringify({ requestType: 'PASSWORD_RESET', email }),
+      body: JSON.stringify(Object.assign({ requestType: 'PASSWORD_RESET', email }, mailPage('mdp'))),
     });
     const j = await res.json().catch(() => ({}));
     if (!res.ok) { const m = (j && j.error && j.error.message) || ''; if (/EMAIL_NOT_FOUND/.test(m)) { say('⚠️ ' + trText('Aucun compte coach avec cette adresse email')); return; } throw cloudError(res.status, j); }
