@@ -66,13 +66,15 @@ svg.i{width:22px;height:22px;flex:none;fill:none;stroke:currentColor;stroke-widt
 .nav .in{display:flex;align-items:center;gap:20px;padding:10px max(5vw,16px);max-width:calc(1240px + 10vw)}
 .brand{display:flex;align-items:center;gap:10px;text-decoration:none;font-weight:800;font-size:18px;margin-right:auto}.brand svg{width:36px;height:36px}
 .brand .wm{height:22px;width:auto;aspect-ratio:7.506}
+/* Symbole à côté du nom : ™ tant que la marque n'est pas enregistrée à l'INPI, puis remplacer par ® (ici uniquement) */
+.brand .mk{align-self:center;margin:-12px -14px 0 -6px;white-space:nowrap;font:600 10px/1 Inter,Arial,sans-serif;opacity:.65}.brand .mk::after{content:"\2122"}
 .links{display:flex;gap:4px;flex-wrap:wrap}.links a{text-decoration:none;color:var(--mut);font-weight:600;font-size:15px;padding:10px 12px;border-radius:10px}.links a:hover{color:var(--ink);background:var(--card)}
 .nav .btn{min-height:42px;padding:0 16px;font-size:15px}
 .lang{display:flex;border:1px solid var(--line);border-radius:10px;overflow:hidden}.lang button{min-width:40px;min-height:42px;border:0;background:transparent;color:var(--mut);font:700 13px Inter,sans-serif;cursor:pointer}.lang button[aria-pressed=true]{background:var(--g);color:#04150B}
-@media(max-width:860px){.links{display:none}}@media(max-width:520px){.nav .btn.app-link{display:none}.nav .in{gap:10px}.brand{gap:7px}.brand svg{width:30px;height:30px}.brand .wm{height:15px}.lang button{min-width:32px;font-size:12px}}
+.nav .btn{white-space:nowrap}@media(max-width:1260px){.links{gap:0}.links a{padding:10px 8px;font-size:14px}.nav .in{gap:12px}.lang button{min-width:34px}}@media(max-width:1080px){.links{display:none}}@media(max-width:520px){.nav .btn.app-link{display:none}.nav .in{gap:10px}.brand{gap:7px}.brand svg{width:30px;height:30px}.brand .wm{height:15px}.lang button{min-width:32px;font-size:12px}}
 </style>
 <header class="nav"><div class="in">
-  <a class="brand" href="#top"><svg><use href="#logo"/></svg><svg class="wm" viewBox="0 0 597.4 79.6" role="img" aria-label="ManageMyTeam"><use href="#word"/></svg></a>
+  <a class="brand" href="#top"><svg><use href="#logo"/></svg><svg class="wm" viewBox="0 0 597.4 79.6" role="img" aria-label="ManageMyTeam"><use href="#word"/></svg><span class="mk" aria-hidden="true"></span></a>
   <nav class="links" aria-label="Sections">
     <a href="#saison">Fonctions</a><a href="#sports">Sports</a><a href="#tactique">Tactique</a><a href="#club">Club</a><a href="#formules">Formules</a><a href="#faq">FAQ</a>
   </nav>
@@ -421,10 +423,11 @@ footer .brand{font-size:16px;margin:0}footer .brand svg{width:28px;height:28px}f
   <div class="cta"><a class="btn go app-link" href="#">Commencer gratuitement</a><a class="btn" href="#formules">Comparer les formules</a></div>
 </div></section>
 <footer><div class="in">
-  <a class="brand" href="#top"><svg><use href="#logo"/></svg><svg class="wm" viewBox="0 0 597.4 79.6" role="img" aria-label="ManageMyTeam"><use href="#word"/></svg></a>
+  <a class="brand" href="#top"><svg><use href="#logo"/></svg><svg class="wm" viewBox="0 0 597.4 79.6" role="img" aria-label="ManageMyTeam"><use href="#word"/></svg><span class="mk" aria-hidden="true"></span></a>
   <span>Contact : <span id="mail"></span></span>
   <nav class="legal-links" aria-label="Informations légales"><a href="#mentions" data-legal="m">Mentions légales</a><a href="#confidentialite" data-legal="p">Politique de confidentialité</a><a href="#cgu" data-legal="c">Conditions d'utilisation</a></nav>
   <span>ManageMyTeam est une application indépendante, sans lien avec les fédérations sportives (FFF, FFBB, FFHB, FFVB, FFR).</span>
+  <span>© 2026 ManageMyTeam</span>
 </div></footer>
 <dialog class="lg-dlg" id="legal-dlg" aria-label="Informations légales"><div class="lg-bar"><button type="button" id="lg-close" aria-label="Fermer">×</button></div><div class="legal" id="lg-body"></div></dialog>
 <script>
