@@ -3,7 +3,7 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
-<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'sha256-E9u6uF5CIzSDutgPuHO6zm5csVRQTtF2zPX88YKra0Q='; style-src 'unsafe-inline'; font-src data:; img-src data: 'self'; connect-src https://identitytoolkit.googleapis.com; base-uri 'none'; form-action 'none'">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'sha256-eDvDvyiWn6TooLogbymLAuUGMS6Ne1MNkxY3rKMEU6Q='; style-src 'unsafe-inline'; font-src data:; img-src data: 'self'; connect-src https://identitytoolkit.googleapis.com; base-uri 'none'; form-action 'none'">
 <meta name="referrer" content="no-referrer">
 <meta name="robots" content="noindex,nofollow">
 <meta name="theme-color" content="#080C0A">
@@ -72,9 +72,9 @@ var q=new URLSearchParams(location.search),st=null;
 try{st=JSON.parse(sessionStorage.getItem('mmt_act')||'null');}catch(e){}
 if(q.get('oobCode'))st={mode:q.get('mode')||'',code:q.get('oobCode'),lang:q.get('lang')||''};
 // le code du lien est secret : on le retire tout de suite de la barre d'adresse (captures d'écran, historique)
-if(location.search){try{if(st)sessionStorage.setItem('mmt_act',JSON.stringify(st));history.replaceState(null,'',location.pathname);}catch(e){}}
+if(q.get('oobCode')){try{sessionStorage.setItem('mmt_act',JSON.stringify(st));}catch(e){}try{history.replaceState(null,'',location.pathname);}catch(e){}}
 function forget(){st=null;try{sessionStorage.removeItem('mmt_act');}catch(e){}}
-var lg=String((st&&st.lang)||navigator.language||'fr').slice(0,2).toLowerCase();if(!T[lg])lg='en';
+var lg=String(q.get('lang')||(st&&st.lang)||navigator.language||'fr').slice(0,2).toLowerCase();if(!T[lg])lg='en';
 var t=T[lg],card=document.getElementById('card');document.documentElement.lang=lg;document.getElementById('priv').textContent=t.priv;
 function el(tag,cls,txt){var e=document.createElement(tag);if(cls)e.className=cls;if(txt!=null)e.textContent=txt;return e;}
 function svg(d){var s=document.createElementNS('http://www.w3.org/2000/svg','svg');s.setAttribute('viewBox','0 0 24 24');s.setAttribute('aria-hidden','true');d.forEach(function(x){var p=document.createElementNS('http://www.w3.org/2000/svg','path');p.setAttribute('d',x);s.appendChild(p);});return s;}
@@ -114,13 +114,17 @@ function resetForm(mail){
    fail(e,'resetPassword');}};
  show(t.h,[withMail('lead',t.l,mail),fm]);a.input.focus();}
 async function start(){
+ // retour depuis la page de Firebase (bouton « Continuer ») : l'action est déjà faite
+ var done=q.get('oobCode')?'':q.get('fait');
+ if(done==='mdp'){forget();show(t.okh,[el('p','lead',t.ok),acts([openApp()])],'ok');return;}
+ if(done==='email'){forget();show(t.vh,[el('p','lead',t.v),acts([openApp()])],'ok');return;}
  if(!st||!st.code){show(t.nh,[el('p','lead',t.n),acts([openApp()])],'w');return;}
  var mode=st.mode,code=st.code;wait();
  try{
   if(mode==='resetPassword'){var i=await call('resetPassword',{oobCode:code});resetForm(i.email||'');}
   else if(mode==='verifyEmail'||mode==='verifyAndChangeEmail'){await call('update',{oobCode:code});forget();show(t.vh,[el('p','lead',t.v),acts([openApp()])],'ok');}
   else if(mode==='recoverEmail'){var c=await call('resetPassword',{oobCode:code});await call('update',{oobCode:code});forget();
-   var b=el('button','btn',t.rb),s=el('p','lead');b.type='button';b.onclick=async function(){b.disabled=true;try{await call('sendOobCode',{requestType:'PASSWORD_RESET',email:c.email});s.textContent=t.rs;b.hidden=true;}catch(e){b.disabled=false;s.textContent=t.o;}};
+   var b=el('button','btn',t.rb),s=el('p','lead');b.type='button';b.onclick=async function(){b.disabled=true;try{await call('sendOobCode',{requestType:'PASSWORD_RESET',email:c.email,continueUrl:location.origin+'/compte/?fait=mdp&lang='+lg});s.textContent=t.rs;b.hidden=true;}catch(e){b.disabled=false;s.textContent=t.o;}};
    show(t.rh,[withMail('lead',t.r,c.email||''),acts([b,s,openApp(true)])],'ok');}
   else{forget();show(t.nh,[el('p','lead',t.n),acts([openApp()])],'w');}
  }catch(e){fail(e,mode);}}
