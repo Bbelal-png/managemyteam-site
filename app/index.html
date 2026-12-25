@@ -7082,7 +7082,7 @@ const normShareCode = (s) => String(s || '').toUpperCase().replace(/[^A-Z0-9]/g,
 function ensureShareCodes() { PLAYERS.forEach(p => { if (!p.shareCode) p.shareCode = randomCode(12); }); }
 function SHARE_URL() {
   const l = location;
-  return (/^https?:$/.test(l.protocol) && l.hostname !== 'localhost') ? l.origin + l.pathname : 'https://bbelal-png.github.io/managemyteam-site/app/';
+  return (/^https?:$/.test(l.protocol) && l.hostname !== 'localhost') ? l.origin + l.pathname : 'https://www.managemyteam.fr/app/';
 }
 
 // ─── Ce qui est publié (et ce qui ne l'est PAS) ───
