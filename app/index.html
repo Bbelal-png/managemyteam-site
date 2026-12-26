@@ -34,6 +34,7 @@
 .gd-tt{flex:1;min-width:0}.gd-tt b{display:block;font-size:.85rem}.gd-tt small{color:var(--muted);font-size:.72rem;line-height:1.35;display:block}
 .notif-del{flex-shrink:0;width:32px;height:32px;margin-left:.35rem;border-radius:8px;border:1px solid var(--border);background:transparent;color:var(--muted);font-size:.8rem;cursor:pointer}.notif-del:hover{color:var(--red);border-color:var(--red)}
 </style>
+<script>if(!window.MMTAndroid)document.documentElement.classList.add('web');</script>
 <script>(function(){try{var t=localStorage.getItem('mmt_theme')||'auto',S={neon:'dark',hud:'dark',holo:'light',studio:'light'},d=document.documentElement;if(localStorage.getItem('mmt_hero')!=='0')d.setAttribute('data-hero','1');if(t==='club'){var c=JSON.parse(localStorage.getItem('mmt_brand')||'{}');if(c.css){d.style.cssText=c.css;d.setAttribute('data-skin',c.dark?'clubdark':'club');t=c.dark?'dark':'light';}else t='light';}if(S[t]){d.setAttribute('data-skin',t);t=S[t];}if(t==='auto')t=matchMedia('(prefers-color-scheme: light)').matches?'light':'dark';d.setAttribute('data-theme',t)}catch(e){}})();</script>
 <style>
 /* ─── TOKENS ─── */
@@ -929,6 +930,20 @@ body:not(.sp-football) .fb-only{display:none!important}
 }
 @media(max-width:700px){:root[data-skin="studio"] .modal{border-radius:30px 30px 0 0}}
 
+/* ─── VERSION WEB : menu toujours visible à gauche, y compris sur le tableau tactique, les ateliers et les fiches ─── */
+html.web{--sbw:248px}
+@media screen and (min-width:640px) and (max-width:900px){
+  html.web{--sbw:208px}
+  html.web .sidebar,html.web .sidebar.open{position:relative;transform:none;width:var(--sbw);padding-bottom:0;box-shadow:none}
+  html.web .sidebar-overlay,html.web .tb-hamburger,html.web .bottom-nav,html.web .more-menu{display:none!important}
+  html.web .main{padding-bottom:0!important}
+  html.web .toast{bottom:24px!important}
+}
+@media screen and (min-width:640px) and (max-width:860px){
+  html.web .page [style*="grid-template-columns:1fr 1fr"]{grid-template-columns:1fr !important}
+  html.web :is(#home-kpis,#plateau-kpis,#fin-kpis,#stats-kpis){grid-template-columns:repeat(2,1fr) !important}
+}
+@media screen and (min-width:640px){html.web #mmt-viewer.open{left:var(--sbw)}}
 @media(max-width:700px){#page-players .section-head{flex-wrap:wrap;gap:.5rem}#player-search{max-width:none!important;flex:1 1 100%;order:-1}}
 
 /* ── Carte du club en couleur (tous les thèmes) ── */
@@ -4607,7 +4622,14 @@ let _mvUrl=null;
 function mmtOpenFrame(url){
   const v=mmtViewer(); v.className='frame open';
   v.querySelector('.mv-body').innerHTML='<iframe title="Tableau tactique" src="'+url+'"></iframe>';
-  _mvUrl=url;
+  _mvUrl=url;mmtNavMark('tactical');
+}
+// Menu fixe de la version web : la rubrique allumée suit la page affichée
+function mmtNavMark(k){document.querySelectorAll('.sidebar .nav-item').forEach(n=>n.classList.toggle('active',n.id==='nav-'+k));}
+function mmtLeaveViewer(){
+  const v=gi('mmt-viewer');if(!v||!v.classList.contains('open'))return;
+  const f=v.querySelector('iframe');if(f){try{f.contentWindow.closeBoard();}catch(e){}} // même chemin que la flèche « retour » : enregistre puis ferme
+  mmtCloseViewer();
 }
 function mmtOpenPrint(title,html){
   const v=mmtViewer(); v.className='doc open';
@@ -4619,7 +4641,7 @@ function mmtCloseViewer(){
   const v=gi('mmt-viewer'); if(!v||!v.classList.contains('open')) return false;
   v.className=''; v.querySelector('.mv-body').innerHTML='';
   if(_mvUrl){try{URL.revokeObjectURL(_mvUrl);}catch(e){} _mvUrl=null;}
-  document.title='ManageMyTeam'; return true;
+  document.title='ManageMyTeam'; mmtNavMark(currentPage); return true;
 }
 function mmtPrint(){
   // Appli Android : boîte d'impression du téléphone (choisir « Enregistrer en PDF ») ; navigateur : impression classique
@@ -8129,6 +8151,7 @@ function displayPrefsHTML(){
   renderHome();renderStats();renderCalendar();renderResults();renderAttendance();renderPlayers();renderTeam();
   if(loaded&&loaded.savedAt){const d=new Date(loaded.savedAt);setTimeout(()=>toast('💾 Données restaurées du '+d.toLocaleDateString(APP_LOC(),{day:'numeric',month:'short'})+' à '+d.toLocaleTimeString(APP_LOC(),{hour:'2-digit',minute:'2-digit'})),600);}
   if(HAS_STORAGE)window.addEventListener('beforeunload',saveAll);
+  gi('sidebar').addEventListener('click',e=>{if(e.target.closest('.nav-item,.sb-plan'))mmtLeaveViewer();},true);
   document.addEventListener('click',e=>{
     if(window.innerWidth<=900){const sb=gi('sidebar');if(sb.classList.contains('open')&&!sb.contains(e.target)&&!e.target.closest('.tb-hamburger'))closeSidebar();}
     if(!e.target.closest('#bn-more')&&!e.target.closest('#more-menu'))closeMoreMenu();
